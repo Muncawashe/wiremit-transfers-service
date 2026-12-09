@@ -6,9 +6,10 @@ import sqlite3
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.config import API_PREFIX, Settings
+from app.config import API_PREFIX, FRONTEND_DIR, Settings
 from app.routes import customers, health, transfers
 
 logger = logging.getLogger(__name__)
@@ -71,6 +72,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.include_router(router, include_in_schema=False)
 
     register_error_handlers(app)
+
+    # Mounted last so API routes always win
+    if FRONTEND_DIR.is_dir():
+        app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
     return app
 
 
