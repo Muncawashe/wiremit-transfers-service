@@ -9,11 +9,11 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.config import API_PREFIX, Settings
-from app.routes import health, transfers
+from app.routes import customers, health, transfers
 
 logger = logging.getLogger(__name__)
 
-ROUTERS = [health.router, transfers.router]
+ROUTERS = [health.router, transfers.router, customers.router]
 
 
 def error_body(message: str, details: list | None = None) -> dict:

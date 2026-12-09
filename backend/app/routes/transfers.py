@@ -4,7 +4,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, status
 
 from app import repository
-from app.config import TRANSFER_BY_ID, TRANSFERS
+from app.config import TRANSFER_BY_ID, TRANSFER_CANCEL, TRANSFERS
 from app.db import get_db
 from app.fees import calculate_fee
 from app.money import to_cents
@@ -57,3 +57,20 @@ def get_transfer(transfer_id: str, conn: sqlite3.Connection = Depends(get_db)):
     if transfer is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "transfer not found")
     return transfer
+
+
+@router.patch(TRANSFER_CANCEL, response_model=TransferOut,
+              responses={404: {"model": ErrorOut}, 409: {"model": ErrorOut}})
+def cancel_transfer(transfer_id: str, conn: sqlite3.Connection = Depends(get_db)):
+    transfer_id = normalise_id(transfer_id, "transfer not found")
+    cancelled = repository.cancel_pending_transfer(conn, transfer_id)
+    if cancelled is not None:
+        return cancelled
+    # Nothing updated: either missing or not PENDING
+    existing = repository.get_transfer(conn, transfer_id)
+    if existing is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "transfer not found")
+    raise HTTPException(
+        status.HTTP_409_CONFLICT,
+        f"only PENDING transfers can be cancelled; this one is {existing['status']}",
+    )

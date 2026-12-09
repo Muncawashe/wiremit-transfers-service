@@ -58,3 +58,33 @@ def insert_transfer(
 def get_transfer(conn: sqlite3.Connection, transfer_id: str) -> dict | None:
     row = conn.execute("SELECT * FROM transfers WHERE id = ?", (transfer_id,)).fetchone()
     return row_to_transfer(row) if row else None
+
+
+def cancel_pending_transfer(conn: sqlite3.Connection, transfer_id: str) -> dict | None:
+    """Cancel in one statement, so two requests cannot both succeed."""
+    row = conn.execute(
+        """
+        UPDATE transfers SET status = 'CANCELLED'
+        WHERE id = ? AND status = 'PENDING'
+        RETURNING *
+        """,
+        (transfer_id,),
+    ).fetchone()
+    conn.commit()
+    return row_to_transfer(row) if row else None
+
+
+def list_customer_transfers(
+    conn: sqlite3.Connection, customer_id: str, status: str | None = None
+) -> list[dict]:
+    """Newest first; rowid breaks ties within the same second."""
+    rows = conn.execute(
+        """
+        SELECT * FROM transfers
+        WHERE customer_id = ?
+          AND (? IS NULL OR status = ?)
+        ORDER BY created_at DESC, rowid DESC
+        """,
+        (customer_id, status, status),
+    ).fetchall()
+    return [row_to_transfer(row) for row in rows]
