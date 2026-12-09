@@ -43,7 +43,7 @@ class TransferCreate(BaseModel):
 class TransferOut(BaseModel):
     """A transfer as returned by the API. Money is a string."""
 
-    id: str = Field(examples=["10000000-0000-4000-8000-000000000001"])
+    id: str = Field(examples=["963de5ed-e1ed-4c51-84cd-681102aec6c9"])
     customerId: str
     recipientId: str
     amount: str = Field(examples=["100.00"])

@@ -4,13 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wiremit Transfers</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- Inter: open font Wiremit also uses -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <header class="topbar">
-    <h1>Wiremit <span>Transfers</span></h1>
-    <span id="health" class="health" aria-live="polite">Checking API…</span>
+    <div class="topbar-inner">
+      <a class="brand" href="https://wiremit.com" target="_blank" rel="noopener">
+        <!-- Official logo linked, not copied; text shows if offline -->
+        <img id="brand-logo" src="https://wiremit.com/Icons/Logo/QPRDark.svg" alt="Wiremit" height="36">
+        <span id="brand-fallback" class="brand-fallback" hidden>wiremit</span>
+      </a>
+      <span class="product">Transfers</span>
+      <span id="health" class="health" aria-live="polite">Checking API…</span>
+    </div>
   </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Transfers service · v1</p>
+      <h1>Send USD to saved recipients</h1>
+      <p class="hero-copy">
+        A 3% fee with a USD 2.00 minimum, for amounts from USD 10 to USD 1,000.
+        The fee is shown before you send.
+      </p>
+    </div>
+  </section>
 
   <main class="layout">
     <section class="card" aria-labelledby="create-title">
@@ -58,6 +81,11 @@
       </table>
     </section>
   </main>
+
+  <footer class="footer">
+    Built for the Wiremit Graduate Trainee practical. Not an official Wiremit product.
+    Sample data only.
+  </footer>
 
   <template id="row-template">
     <tr>

@@ -78,16 +78,16 @@ All routes are served under **`/v1`**, the main versioned API shown in `/docs`. 
 ```bash
 curl -X POST http://localhost:8000/v1/transfers \
   -H "Content-Type: application/json" \
-  -d '{"customerId": "11111111-1111-4111-8111-111111111111",
-       "recipientId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1",
+  -d '{"customerId": "b26f4f94-59c3-4c6d-b77e-fd163340b368",
+       "recipientId": "21a51d63-e82a-42ad-afe1-a6eaffbed22e",
        "amount": "123.45"}'
 ```
 
 ```json
 {
   "id": "4a08f0c9-70f3-4756-82cc-90ad479718b7",
-  "customerId": "11111111-1111-4111-8111-111111111111",
-  "recipientId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1",
+  "customerId": "b26f4f94-59c3-4c6d-b77e-fd163340b368",
+  "recipientId": "21a51d63-e82a-42ad-afe1-a6eaffbed22e",
   "amount": "123.45",
   "fee": "3.70",
   "total": "127.15",
@@ -107,14 +107,16 @@ The request is rejected with 400 for: missing fields, wrong types, ids that aren
 
 **Demo ids** (from `db/seed.sql`):
 
-| Customer | Customer id | Recipients |
-|---|---|---|
-| Tendai Moyo | `11111111-1111-4111-8111-111111111111` | `aaaaaaaa-…-aaaaaaaaaaa1`, `aaaaaaaa-…-aaaaaaaaaaa2` |
-| Rudo Ncube | `22222222-2222-4222-8222-222222222222` | `bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1` |
-| Farai Dube | `33333333-3333-4333-8333-333333333333` | `cccccccc-…-ccccccccccc1`, `cccccccc-…-ccccccccccc2` |
-| Chipo Sibanda | `44444444-4444-4444-8444-444444444444` | none, and no transfers |
+| Customer | Customer id | Recipient | Recipient id |
+|---|---|---|---|
+| Tendai Moyo | `b26f4f94-59c3-4c6d-b77e-fd163340b368` | Nyasha Moyo | `21a51d63-e82a-42ad-afe1-a6eaffbed22e` |
+| | | Tatenda Moyo | `8efaadcc-5cce-4c9e-ab1b-65b7683b2766` |
+| Rudo Ncube | `4db49261-ef04-4cdc-a48e-9cd99d48e1e3` | Kudzai Ncube | `d0ab6092-e1b1-452b-8e47-b792992005d7` |
+| Tinotenda Chivhera | `d6e64687-bf3f-4c92-8298-0b85dded71d0` | Tafadzwa Chivhera | `246e7a55-0489-4889-9a65-2c73cc8519a6` |
+| | | Simba Chivhera | `479facd1-a9fd-4bf5-96d2-a9440485ac00` |
+| Chipo Sibanda | `b37ba5df-a9da-4b9b-ac88-f5a9a414e6b3` | none, and no transfers | |
 
-PENDING transfer for the cancel demo: `10000000-0000-4000-8000-000000000002`.
+PENDING transfer for the cancel demo: `b5131e18-fe7b-4698-afbf-53f2ccb19030`.
 
 ## Database (Task 1)
 

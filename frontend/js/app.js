@@ -195,3 +195,13 @@ function init() {
 }
 
 init();
+
+// Show the text wordmark if the hosted logo fails
+const logo = document.getElementById("brand-logo");
+function showLogoFallback() {
+  logo.hidden = true;
+  document.getElementById("brand-fallback").hidden = false;
+}
+logo.addEventListener("error", showLogoFallback);
+// It may have failed before this script ran
+if (logo.complete && logo.naturalWidth === 0) showLogoFallback();

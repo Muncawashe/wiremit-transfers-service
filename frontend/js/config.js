@@ -14,23 +14,23 @@ window.APP_CONFIG = {
   // No customer endpoint yet, so mirror db/seed.sql
   CUSTOMERS: [
     {
-      id: "11111111-1111-4111-8111-111111111111", name: "Tendai Moyo",
+      id: "b26f4f94-59c3-4c6d-b77e-fd163340b368", name: "Tendai Moyo",
       recipients: [
-        { id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1", name: "Nyasha Moyo" },
-        { id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2", name: "Tatenda Moyo" },
+        { id: "21a51d63-e82a-42ad-afe1-a6eaffbed22e", name: "Nyasha Moyo" },
+        { id: "8efaadcc-5cce-4c9e-ab1b-65b7683b2766", name: "Tatenda Moyo" },
       ],
     },
     {
-      id: "22222222-2222-4222-8222-222222222222", name: "Rudo Ncube",
-      recipients: [{ id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1", name: "Kudzai Ncube" }],
+      id: "4db49261-ef04-4cdc-a48e-9cd99d48e1e3", name: "Rudo Ncube",
+      recipients: [{ id: "d0ab6092-e1b1-452b-8e47-b792992005d7", name: "Kudzai Ncube" }],
     },
     {
-      id: "33333333-3333-4333-8333-333333333333", name: "Farai Dube",
+      id: "d6e64687-bf3f-4c92-8298-0b85dded71d0", name: "Tinotenda Chivhera",
       recipients: [
-        { id: "cccccccc-cccc-4ccc-8ccc-ccccccccccc1", name: "Tafadzwa Dube" },
-        { id: "cccccccc-cccc-4ccc-8ccc-ccccccccccc2", name: "Simba Dube" },
+        { id: "246e7a55-0489-4889-9a65-2c73cc8519a6", name: "Tafadzwa Chivhera" },
+        { id: "479facd1-a9fd-4bf5-96d2-a9440485ac00", name: "Simba Chivhera" },
       ],
     },
-    { id: "44444444-4444-4444-8444-444444444444", name: "Chipo Sibanda", recipients: [] },
+    { id: "b37ba5df-a9da-4b9b-ac88-f5a9a414e6b3", name: "Chipo Sibanda", recipients: [] },
   ],
 };

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Wiremit Transfers</title>
+  <rect width="64" height="64" rx="14" fill="#022731"/>
+  <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 24h34m-9-9 9 9-9 9" stroke="#17cf17"/>
+    <path d="M50 40H16m9-9-9 9 9 9" stroke="#ffffff"/>
+  </g>
+</svg>
