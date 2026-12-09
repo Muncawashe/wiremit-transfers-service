@@ -9,11 +9,11 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.config import API_PREFIX, Settings
-from app.routes import health
+from app.routes import health, transfers
 
 logger = logging.getLogger(__name__)
 
-ROUTERS = [health.router]
+ROUTERS = [health.router, transfers.router]
 
 
 def error_body(message: str, details: list | None = None) -> dict:
@@ -25,6 +25,9 @@ def describe_validation_errors(exc: RequestValidationError) -> tuple[str, list]:
     """Turn Pydantic errors into a readable message and simple details."""
     details = []
     for err in exc.errors():
+        if err["type"] == "json_invalid":
+            details.append({"field": "body", "message": "request body is not valid JSON"})
+            continue
         # Drop the leading "body"/"query"/"path" part of the location
         field = ".".join(str(part) for part in err["loc"][1:]) or str(err["loc"][0])
         details.append({"field": field, "message": err["msg"]})
