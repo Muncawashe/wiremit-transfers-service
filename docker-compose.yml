@@ -1,0 +1,21 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    # Optional, so a fresh clone still starts
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Always use the volume path inside the container
+      DATABASE_PATH: /data/wiremit.db
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    volumes:
+      - wiremit-data:/data
+    restart: unless-stopped
+
+volumes:
+  # SQLite file survives restarts; reset with down -v
+  wiremit-data:

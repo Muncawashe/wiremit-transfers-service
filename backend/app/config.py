@@ -11,7 +11,6 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     database_path: str = "./data/wiremit.db"
-    app_port: int = 8000
 
 
 # Routes
