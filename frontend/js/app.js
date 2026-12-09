@@ -19,7 +19,7 @@ const els = {
   rowTemplate: $("row-template"),
 };
 
-// API helper: returns parsed JSON or throws the API error message
+// Returns parsed JSON, or throws the API error message
 async function api(path, options = {}) {
   const response = await fetch(cfg.API_BASE + path, {
     headers: { "Content-Type": "application/json" },
