@@ -1,0 +1,7 @@
+# Local secrets and generated files
+.env
+*.db
+data/
+__pycache__/
+.venv/
+.pytest_cache/
