@@ -257,3 +257,15 @@ def test_openapi_lists_only_versioned_paths(client):
     paths = client.get("/openapi.json").json()["paths"]
     assert "/v1/transfers" in paths
     assert "/transfers" not in paths
+
+
+# Web page
+
+
+def test_frontend_served_at_root_without_hiding_api(client):
+    page = client.get("/")
+    assert page.status_code == 200
+    assert "Wiremit Transfers" in page.text
+    assert client.get("/js/config.js").status_code == 200
+    # API alias still wins over the static mount
+    assert client.get("/health").json() == {"status": "ok"}

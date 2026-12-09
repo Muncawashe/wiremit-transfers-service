@@ -1,6 +1,7 @@
 """Central settings and business constants for the transfers service."""
 
 from decimal import Decimal
+from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -12,6 +13,9 @@ class Settings(BaseSettings):
 
     database_path: str = "./data/wiremit.db"
 
+
+# Static web page, served at / when present
+FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
 
 # Routes
 API_PREFIX = "/v1"

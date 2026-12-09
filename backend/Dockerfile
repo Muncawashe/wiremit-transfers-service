@@ -13,6 +13,7 @@ RUN pip install --no-cache-dir -r backend/requirements.txt
 
 COPY db/ db/
 COPY backend/app/ backend/app/
+COPY frontend/ frontend/
 
 # Run as non-root; /data holds the SQLite volume
 RUN useradd --create-home --uid 1000 appuser \

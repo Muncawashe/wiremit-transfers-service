@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wiremit Transfers</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Wiremit <span>Transfers</span></h1>
+    <span id="health" class="health" aria-live="polite">Checking API…</span>
+  </header>
+
+  <main class="layout">
+    <section class="card" aria-labelledby="create-title">
+      <h2 id="create-title">Send money</h2>
+      <!-- novalidate so the API's own 400 messages are shown -->
+      <form id="transfer-form" novalidate>
+        <label for="customer">Customer</label>
+        <select id="customer" name="customer"></select>
+
+        <label for="recipient">Recipient</label>
+        <select id="recipient" name="recipient"></select>
+
+        <label for="amount">Amount (USD, 10 to 1,000)</label>
+        <input id="amount" name="amount" type="number" inputmode="decimal" step="0.01" placeholder="100.00">
+
+        <dl class="preview">
+          <div><dt>Fee</dt><dd id="preview-fee">–</dd></div>
+          <div><dt>Total to pay</dt><dd id="preview-total">–</dd></div>
+        </dl>
+        <p class="hint">Preview only. The server calculates the final fee.</p>
+
+        <button id="submit" type="submit">Create transfer</button>
+        <p id="form-message" class="message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="list-title">
+      <div class="list-header">
+        <h2 id="list-title">Transfers</h2>
+        <label class="inline">Status
+          <select id="status-filter">
+            <option value="">All</option>
+          </select>
+        </label>
+      </div>
+      <p id="list-message" class="message" role="status" aria-live="polite"></p>
+      <table>
+        <thead>
+          <tr>
+            <th>Created (UTC)</th><th>Recipient</th><th class="num">Amount</th>
+            <th class="num">Fee</th><th class="num">Total</th><th>Status</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="transfer-rows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <template id="row-template">
+    <tr>
+      <td data-field="createdAt"></td>
+      <td data-field="recipient"></td>
+      <td class="num" data-field="amount"></td>
+      <td class="num" data-field="fee"></td>
+      <td class="num" data-field="total"></td>
+      <td><span class="badge" data-field="status"></span></td>
+      <td><button type="button" class="link-button" data-action="cancel" hidden>Cancel</button></td>
+    </tr>
+  </template>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
